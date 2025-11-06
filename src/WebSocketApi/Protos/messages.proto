@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option csharp_namespace = "WebSocketApi.Messages";
+
+// Message for chat/communication
+message ChatMessage {
+  string id = 1;
+  string sender = 2;
+  string content = 3;
+  int64 timestamp = 4;
+}
+
+// Message for status updates
+message StatusMessage {
+  string connection_id = 1;
+  string status = 2;
+  int64 timestamp = 3;
+}
+
+// Generic data message
+message DataMessage {
+  string type = 1;
+  bytes payload = 2;
+  map<string, string> metadata = 3;
+}
